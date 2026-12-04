@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ZOVINU download</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #04010e; color: #f2eefc; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 520px; padding: 32px; text-align: center; }
+  h1 { font-size: 40px; letter-spacing: .04em; margin: 0 0 8px; }
+  a.btn { display: inline-block; margin: 20px 0; padding: 14px 28px; border-radius: 12px; background: #f5a524; color: #160c00; font-weight: 700; text-decoration: none; font-size: 18px; }
+  p { color: #b8b0cc; }
+  code { color: #f2eefc; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ZOVINU</h1>
+  <p id="v">Android TV, Google TV, Fire TV, NVIDIA SHIELD, phones and tablets</p>
+  <a class="btn" id="dl" href="#">Download the APK</a>
+  <p>On a TV, install it with an app like Downloader using this page's address. Android asks once to allow installs from that app.
+     After that, ZOVINU updates itself from here.</p>
+</main>
+<script>
+  fetch('version.json', { cache: 'no-store' }).then((r) => r.json()).then((v) => {
+    document.getElementById('dl').href = v.apk;
+    document.getElementById('v').textContent = 'Version ' + v.versionName + ' · Android 7 or newer';
+  });
+</script>
+</body>
+</html>
