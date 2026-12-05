@@ -28,7 +28,7 @@ jobs:
       - name: Build the TV guide
         run: |
           mkdir -p _site
-          cp -R index.html version.json apk _site/
+          cp -R index.html version.json apk zovinu.apk _site/
           node build-guide.mjs _site/guide
       - uses: actions/upload-pages-artifact@v3
         with:
